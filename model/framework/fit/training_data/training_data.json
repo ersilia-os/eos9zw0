@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos9zw0",
+  "slug": "molpmofit",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "Only the general pretrained language model is served, not the authors' models fine-tuned for lipophilicity, solvation, HIV or blood-brain barrier. Molecules with more than 50 heavy atoms and mixtures were left out of the training data.",
+  "licence_note": "The molecules come from ChEMBL, so the ChEMBL terms are recorded. The authors' repository had no licence until 21 November 2026, when an Apache-2.0 LICENSE file was added.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl-1m-mspm",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "One million SMILES sampled at random from ChEMBL 25 after cleaning, published by the authors (Li and Fourches 2020); files data/MSPM/ChemBL-LM_train.zip and ChemBL-LM_val.csv in their GitHub repository",
+      "n_compounds": 1000000,
+      "reason_code": "public_dataset",
+      "reason": "Public files on GitHub, so they are linked: 14.7 MB (training, zipped; 54.1 MB unzipped) and 1.1 MB (validation).",
+      "dataset_url": "https://github.com/XinhaoLi74/MolPMoFiT/tree/f4ca1d35dec817a22b733007a7588b41b2f12642/data/MSPM",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "model/checkpoints/models/ChemBL_atom_encoder.pth (sha256 b1e56b0c) and ChemBL_atom_vocab.pkl (sha256 440bcc2b) are identical to the files in the authors' figshare download 36898600, which their README describes as trained on 1M ChEMBL molecules with atomwise tokens; the 73 tokens of the vocabulary, without padding, are exactly the 73 tokens found in the training file; notebooks/01_MSPM_Pretraining.ipynb; Li and Fourches 2020, doi 10.1186/s13321-020-00430-x, sections Dataset preparation and Data Augmentation; rows counted in both files (2026-12-24)",
+      "confidence": "high",
+      "note": "980,000 rows trained the model and 20,000 were held out for validation. The two files hold 970,224 different SMILES, and 1,160 of them are in both. Each molecule was also given 4 randomised SMILES in training. The model learns to predict the next token, so there are no labels. The authors do not name the ChEMBL release. Ersilia worked it out: a sample has molecules first reported in ChEMBL 25, and the training file is dated July 2019, before ChEMBL 26."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
